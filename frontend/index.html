@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Clever Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/style.css">
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Clever Display</span>
+  <nav id="nav">
+    <button data-view="home" class="on">Áttekintés</button>
+    <button data-view="blinds">Redőnyök</button>
+    <button data-view="plan" id="planTab" hidden>Ébresztő és naptár</button>
+  </nav>
+  <button id="authLink" class="pill">Bejelentkezés</button>
+</header>
+
+<main>
+  <section id="home" class="view on">
+    <div class="hero">
+      <div class="rise" style="--i:0">
+        <div id="clock" class="clock">00:00</div>
+        <div class="minute"><i id="minute"></i></div>
+        <div id="date" class="date"></div>
+        <p id="summary" class="summary">Az időjárás betöltése folyamatban.</p>
+      </div>
+      <div id="arc" class="arc rise" style="--i:2"></div>
+    </div>
+    <h2 class="sec">Következő napok</h2>
+    <div id="days" class="days"></div>
+    <h2 class="sec">Most és a következő órák</h2>
+    <div id="now" class="card now rise" style="--i:6"></div>
+  </section>
+
+  <section id="blinds" class="view">
+    <div id="roomsView">
+      <h2 class="sec first">Redőnyök</h2>
+      <p class="muted lead">Válaszd ki a szobát, majd kattints a kép egyik ablakára.</p>
+      <div id="roomGrid" class="rooms"></div>
+    </div>
+    <div id="roomView" hidden>
+      <div class="room-head">
+        <button id="backBtn" class="pill back" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Szobák</button>
+        <h2 id="roomName" class="sec">Szoba</h2>
+        <div class="room-actions">
+          <button type="button" data-all="open">Összes felhúzása</button>
+          <button type="button" data-all="close">Összes lehúzása</button>
+        </div>
+      </div>
+      <div id="room" class="room">
+        <div id="stage" class="stage"></div>
+        <aside id="bpanel" class="card bpanel" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" class="view">
+    <div class="cols">
+      <form id="alarmForm" class="card">
+        <h2>Ébresztő</h2>
+        <label for="aTime">Időpont</label>
+        <input id="aTime" type="time" value="07:30" required>
+        <label for="aMsg">Amit felolvasunk</label>
+        <textarea id="aMsg" rows="3" placeholder="Üresen hagyva az időjárás és a napi teendők hangzanak el."></textarea>
+        <button class="primary" type="submit">Ébresztő mentése</button>
+        <p id="aStatus" class="muted small"></p>
+        <ul id="alarmList" class="evlist"></ul>
+      </form>
+      <div class="card">
+        <form id="evForm">
+          <h2>Új bejegyzés</h2>
+          <label for="eDate">Nap</label>
+          <input id="eDate" type="date" required>
+          <div class="row2">
+            <div><label for="eTime">Kezdés</label><input id="eTime" type="time"></div>
+            <div><label for="eEnd">Befejezés</label><input id="eEnd" type="time"></div>
+          </div>
+          <label for="eText">Teendő</label>
+          <input id="eText" type="text" maxlength="120" required>
+          <label for="ePlace">Hely</label>
+          <input id="ePlace" type="text" maxlength="80">
+          <label for="eNote">Megjegyzés</label>
+          <textarea id="eNote" rows="2" maxlength="400"></textarea>
+          <button class="primary" type="submit">Bejegyzés hozzáadása</button>
+        </form>
+        <ul id="evList" class="evlist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="login" class="view">
+    <div class="auth">
+      <div class="auth-art">
+        <p class="auth-kicker">Admin hozzáférés</p>
+        <h1>Az otthonod, egyetlen felületen.</h1>
+        <p>Jelentkezz be az ébresztők és a naptár szerkesztéséhez. Megtekinteni bejelentkezés nélkül is mindent lehet.</p>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <h2>Belépés</h2>
+        <label for="pw">Jelszó</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <p id="pwErr" class="err" role="alert"></p>
+        <button class="primary wide" type="submit">Belépés</button>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="shared/rooms.js"></script>
+<script src="shared/blinds.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

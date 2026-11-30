@@ -1,0 +1,19 @@
+# The secret keys and etc. are private
+.env
+
+# The databses are private
+*.db
+*.sqlite3
+*.sqlite
+
+# The name of rooms are private
+frontend/shared/rooms.js
+
+# venv directory is taken out
+venv/
+.venv/
+
+__init__.py
+__pycache__/
+*.py[cod]
+*.save
