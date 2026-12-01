@@ -2,7 +2,7 @@ import requests
 import json
 from datetime import datetime
 import time
-from app.config import weather_api
+from app.config import weather_api, lat, lon
 import openmeteo_requests
 import pandas as pd
 import requests_cache
@@ -85,8 +85,8 @@ def get_weather():
 	# The order of variables in hourly or daily is important to assign them correctly below
 	url = "https://api.open-meteo.com/v1/forecast"
 	params = {
-		"latitude": 47.441,
-		"longitude": 19.0322,
+		"latitude": lat,
+		"longitude": lon,
 		"daily": ["sunrise", "sunset", "temperature_2m_max", "temperature_2m_min", "daylight_duration", "sunshine_duration", "rain_sum", "weather_code", "snowfall_sum"],
 		"hourly": ["temperature_2m", "rain", "apparent_temperature", "wind_speed_10m", "uv_index", "weather_code", "snowfall"],
 		"current": ["temperature_2m", "relative_humidity_2m", "rain", "apparent_temperature", "snowfall", "weather_code"],

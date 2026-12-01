@@ -16,3 +16,6 @@ port = int(os.getenv("port"))
 client_id = os.getenv("client_id")
 #Tis is the hashed password which you can sign in with to be in admin mode
 ADMIN_PASSWORD_HASH = os.getenv("ADMIN_PASSWORD_HASH")
+# The home location
+lat = int(os.getenv("latitude"))
+lon = in(os.getenv("longtitude"))
