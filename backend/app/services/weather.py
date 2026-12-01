@@ -10,8 +10,8 @@ from retry_requests import retry
 
 
 '''
-url_home = f"https://api.openweathermap.org/data/4.0/onecall/current?lat=47.4410&lon=19.0322&units=metric&appid={weather_api}"
-url_bme =f"https://api.openweathermap.org/data/4.0/onecall/current?lat=47.47320&lon=19.0589&units=metric&appid={weather_api}"
+url_home = f"https://api.openweathermap.org/data/4.0/onecall/current?lat={lat}&lon={lon}&units=metric&appid={weather_api}"
+url_bme =f"https://api.openweathermap.org/data/4.0/onecall/current?lat={}&lon={}&units=metric&appid={weather_api}"
 
 def get_current(where):
 	try:
